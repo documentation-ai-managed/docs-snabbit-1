@@ -1,0 +1,139 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, new features, and improvements in Snabbit.
+---
+
+## Recent Releases
+
+Snabbit releases follow semantic versioning. You receive automatic updates for patch versions. Check this changelog for major and minor releases, including new features, improvements, and breaking changes.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or GitHub notifications to get changelog updates instantly.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration support for shared docs
+- Introduced webhook endpoints for custom integrations at `https://api.example.com/v1/webhooks`
+- New dashboard analytics with export to CSV and PDF
+
+## Improvements
+
+- Enhanced search performance by `>50%`
+- Better mobile responsiveness in the editor
+
+## Bug Fixes
+
+- Fixed sync issues during network interruptions
+- Resolved authentication token refresh errors
+- Patched potential XSS vulnerabilities in markdown rendering
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Dark mode toggle with automatic system preference detection
+- API key management directly in dashboard at `https://dashboard.example.com/settings/api`
+- Version history with diff viewer
+
+## Improvements
+
+- Reduced bundle size by 20% for faster loading
+- Optimized database queries for large workspaces
+
+## Bug Fixes
+
+- Corrected file upload limits not applying consistently
+- Fixed permalink generation for nested pages
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Initial Release
+
+- Core documentation editor with real-time preview
+- User authentication via OAuth and API keys (`YOUR_API_KEY`)
+- Workspace organization and permissions
+
+## Breaking Changes
+
+- Initial schema—no prior versions exist
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to update Snabbit in your project. Always back up your data first.
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+    Verify your installed version:
+    
+````bash
+npm list snabbit
+````
+  </Step>
+  <Step title="Update Package" icon="upload">
+    Use your preferred package manager:
+    
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm install snabbit@latest
+````
+      </Tab>
+      <Tab title="yarn" icon="package">
+````bash
+yarn add snabbit@latest
+````
+      </Tab>
+      <Tab title="pnpm" icon="package">
+````bash
+pnpm add snabbit@latest
+````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Restart Services" icon="refresh-cw">
+    Restart your application server and clear caches.
+  </Step>
+  <Step title="Verify Update" icon="check-circle">
+    Test key features like API calls to `https://api.example.com/v1/docs`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Review migration notes in each release for potential breaking changes.
+</Callout>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="Migration Guide" icon="book-open" href="/configuration">
+    Detailed steps for upgrading from v0.x.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication">
+    Updated endpoints and examples.
+  </Card>
+  <Card title="Report Issues" icon="bug" href="https://github.com/example/snabbit/issues" target="_blank">
+    Found a bug? File it here.
+  </Card>
+</Columns>
+
+## Upcoming Changes
+
+<Expandable title="v1.3.0 Preview (Beta)" default-open="false">
+
+Expect AI-powered content suggestions and advanced permission roles. Beta access available via `https://dashboard.example.com/beta`.
+
+- Inline code execution previews
+- Granular role-based access control (RBAC)
+
+Join the beta program in your account settings.
+
+</Expandable>

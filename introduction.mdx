@@ -1,0 +1,101 @@
+---
+title: Introduction to Snabbit
+description: Discover Snabbit, your go-to platform for organizing and managing project documentation with ease and efficiency.
+---
+
+## Overview
+
+Snabbit helps you organize and manage all your project documentation in one centralized space. You create docs, collaborate with teams, and keep everything version-controlled without the hassle of scattered files or complex tools. Focus on content while Snabbit handles the structure, search, and sharing.
+
+<Callout kind="info">
+  New to Snabbit? Jump into the [Quickstart](/quickstart) guide to set up your first project in under 5 minutes.
+</Callout>
+
+## Key Features
+
+Snabbit delivers powerful tools to streamline your documentation workflow. Explore these core capabilities:
+
+<Columns cols={3}>
+  <Card title="Centralized Organization" icon="folder-tree" href="/guides/organization">
+    Group docs by projects, teams, and versions. Search across everything instantly.
+  </Card>
+  <Card title="Real-time Collaboration" icon="users" href="/guides/collaboration">
+    Edit with teammates simultaneously. Track changes and resolve conflicts effortlessly.
+  </Card>
+  <Card title="Customizable Branding" icon="palette" href="/configuration/branding">
+    Apply your brand colors like `#3B82F6` and logos to match your style.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running with Snabbit in moments. Follow these steps to create your first documentation space.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit [https://dashboard.snabbit.com](https://dashboard.snabbit.com) and create a free account using your email or GitHub.
+  </Step>
+  <Step title="Create a Project" icon="plus">
+    Click **New Project**, name it (e.g., "My App Docs"), and select your team.
+  </Step>
+  <Step title="Add Your First Doc" icon="file-text">
+    Upload Markdown files or start editing directly. Use the visual editor for quick formatting.
+  </Step>
+  <Step title="Publish and Share" icon="share-2">
+    Generate a public link or embed in your site. Invite collaborators via email.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="CLI,API">
+  ```bash
+  snabbit init my-project
+  snabbit add doc.md
+  snabbit publish
+  ```
+  ```javascript
+  const snabbit = require('snabbit-sdk');
+  await snabbit.project.create({ name: 'My Project', apiKey: 'YOUR_API_KEY' });
+  ```
+</CodeGroup>
+
+## Quick Navigation
+
+Access essential sections quickly:
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up your first project.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your docs with API keys.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize projects and branding.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with latest releases.
+  </Card>
+</Columns>
+
+## Brand Guidelines
+
+Tailor Snabbit to your brand for a seamless experience.
+
+<Expandable title="Primary Colors" default-open="true">
+  Use `#3B82F6` as your primary blue for buttons and accents. Pair with neutrals for readability.
+
+  ```css
+  :root {
+    --primary: #3B82F6;
+    --primary-hover: #2563EB;
+  }
+  ```
+</Expandable>
+
+<Expandable title="Logo and Typography">
+  Upload your logo in the dashboard. Stick to sans-serif fonts like Inter or system defaults for best compatibility.
+</Expandable>
+
+<Callout kind="tip">
+  Customize your space fully in the [Configuration](/configuration) section. Need help? Check the [FAQ](/faq).
+</Callout>

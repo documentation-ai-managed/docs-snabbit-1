@@ -1,0 +1,192 @@
+---
+title: Integrations
+description: Learn how to connect Snabbit with external tools and services to streamline your documentation workflow.
+---
+
+## Overview
+
+Connect Snabbit to your favorite tools to automate documentation updates, receive notifications, and build custom workflows. Supported integrations include Git repositories for automatic syncing, third-party apps like Slack and Discord, webhooks for real-time alerts, and our REST API for advanced use cases.
+
+<Columns cols={3}>
+  <Card title="Git Sync" icon="git-branch" href="#git-sync">
+    Automatically pull changes from your repo.
+  </Card>
+  <Card title="App Connections" icon="plug" href="#third-party">
+    Connect Slack, Discord, and more.
+  </Card>
+  <Card title="Webhooks & API" icon="zap" href="#webhooks-api">
+    Set up notifications and custom scripts.
+  </Card>
+</Columns>
+
+## Git Repository Syncing
+
+Sync your documentation directly from Git repositories like GitHub or GitLab. This keeps your Snabbit space updated whenever you push changes.
+
+<Steps>
+  <Step title="Connect Repository" icon="git-branch">
+    Navigate to Settings {`>`} Integrations {`>`} Git Sync.
+    
+    Enter your repository URL, such as `https://github.com/your-org/snabbit-docs`.
+    
+    Authorize Snabbit with your Git provider.
+  </Step>
+  <Step title="Configure Sync" icon="settings">
+    Select branches to sync (e.g., `main`, `develop`).
+    
+    Choose sync frequency: real-time webhooks or scheduled (hourly/daily).
+  </Step>
+  <Step title="Test Sync" icon="play">
+    Click "Sync Now" to pull the latest changes.
+    
+    Verify content appears in your Snabbit space.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="GitHub,GitLab">
+  ```yaml
+  # GitHub Webhook Payload Example
+  {
+    "action": "push",
+    "repository": {
+      "full_name": "your-org/snabbit-docs"
+    },
+    "ref": "refs/heads/main"
+  }
+  ```
+  ```yaml
+  # GitLab Webhook Payload Example
+  {
+    "event_name": "push",
+    "project": {
+      "path_with_namespace": "your-org/snabbit-docs"
+    },
+    "ref": "main"
+  }
+  ```
+</CodeGroup>
+
+## Third-Party App Connections
+
+Connect Snabbit to popular apps for seamless notifications and actions.
+
+<Tabs>
+  <Tab title="Slack" icon="message-circle">
+    Send documentation updates to a Slack channel.
+    
+    <Steps>
+      <Step title="Get Webhook URL">
+        In Slack, create an incoming webhook and copy the URL.
+      </Step>
+      <Step title="Add to Snabbit">
+        Go to Integrations {`>`} Slack.
+        
+        Paste the webhook URL and select events (e.g., page updates).
+      </Step>
+    </Steps>
+    
+    ```javascript
+    // Example Slack Payload
+    fetch('https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK', {
+      method: 'POST',
+      body: JSON.stringify({
+        text: 'New doc page published in Snabbit!'
+      })
+    });
+    ```
+  </Tab>
+  <Tab title="Discord" icon="discourse">
+    Post updates to Discord channels using webhooks.
+    
+    Follow similar steps: obtain Discord webhook URL and configure events.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Limit connections to trusted apps and review permissions regularly.
+</Callout>
+
+## Webhook Setup for Notifications
+
+Set up outgoing webhooks to notify external services about events in Snabbit.
+
+### Create a Webhook
+
+1. Go to Settings {`>`} Webhooks {`>`} New Webhook.
+2. Enter your endpoint: `https://your-webhook-url.com/snabbit`.
+3. Select events: `page.created`, `page.updated`, `space.published`.
+4. Save and test.
+
+<Request tabs="cURL,JavaScript" show-lines="true">
+  ```bash
+  curl -X POST https://api.example.com/v1/webhooks \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "url": "https://your-webhook-url.com/snabbit",
+      "events": ["page.updated"]
+    }'
+  ```
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/webhooks', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      url: 'https://your-webhook-url.com/snabbit',
+      events: ['page.updated']
+    })
+  });
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "id": "wh_123abc",
+    "url": "https://your-webhook-url.com/snabbit",
+    "events": ["page.updated"],
+    "active": true
+  }
+  ```
+</Response>
+
+## API Usage for Custom Integrations
+
+Build custom integrations using Snabbit's REST API at `https://api.example.com/v1`.
+
+<ParamField path="webhooks" param-type="GET" required="true">
+  List all configured webhooks.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token: `Bearer YOUR_API_KEY`.
+</ParamField>
+
+```mermaid
+sequenceDiagram
+  participant U as You
+  participant S as Snabbit API
+  participant W as Webhook Endpoint
+  
+  U->>S: POST /v1/webhooks
+  S->>W: Event notification
+  W->>S: 200 OK
+```
+
+<Expandable title="Advanced API Features" default-open="false">
+  Use pagination for large lists:
+  
+  ```javascript
+  // Paginated API call
+  const webhooks = await fetch('https://api.example.com/v1/webhooks?limit=10&after=wh_abc123', {
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY' }
+  }).then(r => r.json());
+  ```
+</Expandable>
+
+<Callout kind="info">
+  Generate your API key in Settings {`>`} API Keys. Store it securely.
+</Callout>
